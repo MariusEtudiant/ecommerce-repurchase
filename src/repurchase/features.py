@@ -19,7 +19,6 @@ FEATURES = [
 
 
 def build(tx: pd.DataFrame, cutoff: pd.Timestamp, with_label: bool = True) -> pd.DataFrame:
-    """Features use only transactions strictly before `cutoff`; the label looks at the next 90 days."""
     past = tx[tx["date"] < cutoff]
     sales = past[~past["is_return"]]
     if sales.empty:
@@ -41,7 +40,6 @@ def build(tx: pd.DataFrame, cutoff: pd.Timestamp, with_label: bool = True) -> pd
         }
     ).fillna({"n_orders_90d": 0, "n_orders_365d": 0, "revenue_90d": 0.0})
     f["avg_basket"] = f["revenue"] / f["n_orders"]
-    # mean gap between first and last order; NaN for one-order customers, which the model handles
     f["days_between_orders"] = np.where(f["n_orders"] > 1, (f["tenure_days"] - f["recency_days"]) / (f["n_orders"] - 1), np.nan)
 
     returned = past[past["is_return"]].groupby("customer_id")["amount"].sum().abs()

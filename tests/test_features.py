@@ -18,8 +18,8 @@ def history():
             ("2", "B", 1, "2011-03-01", 50.0, False, "United Kingdom"),
             ("C3", "B", 1, "2011-03-05", -25.0, True, "United Kingdom"),
             ("4", "A", 2, "2011-02-01", 80.0, False, "France"),
-            ("5", "A", 1, "2011-04-15", 70.0, False, "United Kingdom"),  # after the cutoff, inside the horizon
-            ("6", "C", 2, "2011-09-01", 10.0, False, "France"),  # after the horizon
+            ("5", "A", 1, "2011-04-15", 70.0, False, "United Kingdom"),
+            ("6", "C", 2, "2011-09-01", 10.0, False, "France"),
         ]
     )
 

@@ -1,4 +1,3 @@
-"""Monthly check of the deployed model: feature drift (PSI against the training data) and performance once labels exist."""
 import json
 
 import joblib
@@ -14,7 +13,6 @@ PSI_ALERT = 0.2
 
 
 def psi(reference: dict, values: pd.Series) -> float:
-    """Population stability index over the training deciles (bins merge where deciles tie)."""
     values = values.dropna()
     edges = np.array(reference["edges"])
     if len(edges) < 3 or values.empty:

@@ -1,4 +1,3 @@
-"""Trains and compares the models on a time split, then refits the chosen one and evaluates it once on the test cutoff."""
 import hashlib
 import json
 from datetime import datetime, timezone
@@ -32,8 +31,6 @@ SKEWED = ["recency_days", "tenure_days", "n_orders", "n_orders_90d", "n_orders_3
 
 
 class RecencyBaseline:
-    """Rule a marketing team would use without a model: the more recent the last order, the likelier the next."""
-
     def fit(self, X, y):
         return self
 
